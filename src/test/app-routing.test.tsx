@@ -3,15 +3,35 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { articles, episodes } from "@/lib/content";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+function match(path: string) {
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  return router.matchRoutes(path).at(-1)?.routeId;
+}
+
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  it("matches every main page instead of falling back to not found", () => {
+    for (const path of [
+      "/",
+      "/podcast",
+      "/approfondimenti",
+      "/storie",
+      "/territorio",
+      "/chi-siamo",
+      "/privacy",
+      "/cookie",
+    ]) {
+      expect(match(path), path).not.toBe(rootRouteId);
+    }
+  });
 
-    const matches = router.matchRoutes("/");
-
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  it("matches a detail page for every published article and episode", () => {
+    for (const article of articles) {
+      expect(match(`/approfondimenti/${article.slug}`)).toBe("/approfondimenti/$slug");
+    }
+    for (const episode of episodes) {
+      expect(match(`/podcast/${episode.slug}`)).toBe("/podcast/$slug");
+    }
   });
 });

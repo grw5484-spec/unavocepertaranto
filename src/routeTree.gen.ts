@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChiSiamoRouteImport } from './routes/chi-siamo'
+import { Route as CookieRouteImport } from './routes/cookie'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as StorieRouteImport } from './routes/storie'
+import { Route as TerritorioRouteImport } from './routes/territorio'
+import { Route as ApprofondimentiIndexRouteImport } from './routes/approfondimenti/index'
+import { Route as ApprofondimentiSlugRouteImport } from './routes/approfondimenti/$slug'
+import { Route as PodcastIndexRouteImport } from './routes/podcast/index'
+import { Route as PodcastSlugRouteImport } from './routes/podcast/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChiSiamoRoute = ChiSiamoRouteImport.update({
+  id: '/chi-siamo',
+  path: '/chi-siamo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookieRoute = CookieRouteImport.update({
+  id: '/cookie',
+  path: '/cookie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StorieRoute = StorieRouteImport.update({
+  id: '/storie',
+  path: '/storie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerritorioRoute = TerritorioRouteImport.update({
+  id: '/territorio',
+  path: '/territorio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApprofondimentiIndexRoute = ApprofondimentiIndexRouteImport.update({
+  id: '/approfondimenti/',
+  path: '/approfondimenti/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApprofondimentiSlugRoute = ApprofondimentiSlugRouteImport.update({
+  id: '/approfondimenti/$slug',
+  path: '/approfondimenti/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PodcastIndexRoute = PodcastIndexRouteImport.update({
+  id: '/podcast/',
+  path: '/podcast/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PodcastSlugRoute = PodcastSlugRouteImport.update({
+  id: '/podcast/$slug',
+  path: '/podcast/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chi-siamo': typeof ChiSiamoRoute
+  '/cookie': typeof CookieRoute
+  '/privacy': typeof PrivacyRoute
+  '/storie': typeof StorieRoute
+  '/territorio': typeof TerritorioRoute
+  '/approfondimenti/$slug': typeof ApprofondimentiSlugRoute
+  '/podcast/$slug': typeof PodcastSlugRoute
+  '/approfondimenti/': typeof ApprofondimentiIndexRoute
+  '/podcast/': typeof PodcastIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chi-siamo': typeof ChiSiamoRoute
+  '/cookie': typeof CookieRoute
+  '/privacy': typeof PrivacyRoute
+  '/storie': typeof StorieRoute
+  '/territorio': typeof TerritorioRoute
+  '/approfondimenti/$slug': typeof ApprofondimentiSlugRoute
+  '/podcast/$slug': typeof PodcastSlugRoute
+  '/approfondimenti': typeof ApprofondimentiIndexRoute
+  '/podcast': typeof PodcastIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chi-siamo': typeof ChiSiamoRoute
+  '/cookie': typeof CookieRoute
+  '/privacy': typeof PrivacyRoute
+  '/storie': typeof StorieRoute
+  '/territorio': typeof TerritorioRoute
+  '/approfondimenti/$slug': typeof ApprofondimentiSlugRoute
+  '/podcast/$slug': typeof PodcastSlugRoute
+  '/approfondimenti/': typeof ApprofondimentiIndexRoute
+  '/podcast/': typeof PodcastIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chi-siamo'
+    | '/cookie'
+    | '/privacy'
+    | '/storie'
+    | '/territorio'
+    | '/approfondimenti/$slug'
+    | '/podcast/$slug'
+    | '/approfondimenti/'
+    | '/podcast/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/chi-siamo'
+    | '/cookie'
+    | '/privacy'
+    | '/storie'
+    | '/territorio'
+    | '/approfondimenti/$slug'
+    | '/podcast/$slug'
+    | '/approfondimenti'
+    | '/podcast'
+  id:
+    | '__root__'
+    | '/'
+    | '/chi-siamo'
+    | '/cookie'
+    | '/privacy'
+    | '/storie'
+    | '/territorio'
+    | '/approfondimenti/$slug'
+    | '/podcast/$slug'
+    | '/approfondimenti/'
+    | '/podcast/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChiSiamoRoute: typeof ChiSiamoRoute
+  CookieRoute: typeof CookieRoute
+  PrivacyRoute: typeof PrivacyRoute
+  StorieRoute: typeof StorieRoute
+  TerritorioRoute: typeof TerritorioRoute
+  ApprofondimentiSlugRoute: typeof ApprofondimentiSlugRoute
+  PodcastSlugRoute: typeof PodcastSlugRoute
+  ApprofondimentiIndexRoute: typeof ApprofondimentiIndexRoute
+  PodcastIndexRoute: typeof PodcastIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chi-siamo': {
+      id: '/chi-siamo'
+      path: '/chi-siamo'
+      fullPath: '/chi-siamo'
+      preLoaderRoute: typeof ChiSiamoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie': {
+      id: '/cookie'
+      path: '/cookie'
+      fullPath: '/cookie'
+      preLoaderRoute: typeof CookieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/storie': {
+      id: '/storie'
+      path: '/storie'
+      fullPath: '/storie'
+      preLoaderRoute: typeof StorieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/territorio': {
+      id: '/territorio'
+      path: '/territorio'
+      fullPath: '/territorio'
+      preLoaderRoute: typeof TerritorioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/approfondimenti/': {
+      id: '/approfondimenti/'
+      path: '/approfondimenti'
+      fullPath: '/approfondimenti/'
+      preLoaderRoute: typeof ApprofondimentiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/approfondimenti/$slug': {
+      id: '/approfondimenti/$slug'
+      path: '/approfondimenti/$slug'
+      fullPath: '/approfondimenti/$slug'
+      preLoaderRoute: typeof ApprofondimentiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/podcast/': {
+      id: '/podcast/'
+      path: '/podcast'
+      fullPath: '/podcast/'
+      preLoaderRoute: typeof PodcastIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/podcast/$slug': {
+      id: '/podcast/$slug'
+      path: '/podcast/$slug'
+      fullPath: '/podcast/$slug'
+      preLoaderRoute: typeof PodcastSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChiSiamoRoute: ChiSiamoRoute,
+  CookieRoute: CookieRoute,
+  PrivacyRoute: PrivacyRoute,
+  StorieRoute: StorieRoute,
+  TerritorioRoute: TerritorioRoute,
+  ApprofondimentiSlugRoute: ApprofondimentiSlugRoute,
+  PodcastSlugRoute: PodcastSlugRoute,
+  ApprofondimentiIndexRoute: ApprofondimentiIndexRoute,
+  PodcastIndexRoute: PodcastIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

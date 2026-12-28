@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Editorial records and their media metadata live in `src/lib/content.ts`; routes compose shared editorial components because this version is a static site with no application database.
